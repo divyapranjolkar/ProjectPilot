@@ -1,146 +1,314 @@
-# ProjectPilot
+<div align="center">
 
-**One toolbox. Every Python project.**
+# 🚀 ProjectPilot
 
-ProjectPilot is a Python developer toolkit for inspecting Python projects, identifying their environments and dependencies, discovering application entry points, detecting testing frameworks, preparing test execution, and generating project reports.
+### ONE TOOLBOX. EVERY PYTHON PROJECT.
 
-It provides a command-line interface (CLI) for understanding a Python project's structure and development setup.
+**Your Python Project. One Control Center.**
 
-## Features
+Inspect 🔍 &nbsp; Analyze ⚙️ &nbsp; Diagnose 🩺 &nbsp; Report 📊
 
-### 1. Project Inspection
-- Discover Python files.
-- Identify dependency files.
-- Detect virtual environments.
-- Inspect project directories.
-- Exclude common generated and environment directories from inspection.
+<br>
 
-### 2. Environment Inspection
-- Detect the Python runtime.
-- Identify project virtual environments.
-- Locate Python executables and site-packages.
-- Identify the active project environment where possible.
+<a href="https://github.com/divyapranjolkar/ProjectPilot">
+  <img src="https://img.shields.io/badge/PROJECTPILOT-0.1.0-6366F1?style=for-the-badge&logo=python&logoColor=white" alt="ProjectPilot">
+</a>
+<img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10+">
+<img src="https://img.shields.io/badge/License-MIT-16A34A?style=for-the-badge" alt="MIT License">
+<img src="https://img.shields.io/badge/Status-Alpha-EAB308?style=for-the-badge" alt="Alpha">
 
-### 3. Dependency Inspection
-- Discover dependency files.
-- Read dependencies from `requirements.txt` and `pyproject.toml`.
-- Evaluate PEP 508 environment markers.
-- Compare declared dependencies against installed packages.
-- Identify missing dependencies.
+<br><br>
 
-### 4. Execution Discovery
-- Discover recognized Python application entry points.
-- Detect supported frameworks, including Streamlit, Flask, FastAPI, and Django.
-- Generate suggested launch commands.
-- Do not automatically execute discovered application files.
+<a href="#-features">Features</a> &nbsp;·&nbsp;
+<a href="#-installation">Installation</a> &nbsp;·&nbsp;
+<a href="#-usage">Usage</a> &nbsp;·&nbsp;
+<a href="#-architecture">Architecture</a> &nbsp;·&nbsp;
+<a href="#-contributing">Contributing</a>
 
-### 5. Test Management
-- Discover test files.
-- Detect supported testing frameworks, including `unittest` and `pytest`.
-- Generate test execution commands.
-- Prepare test execution plans.
+<br>
 
-### 6. Test Execution
-- Require explicit approval before executing tests.
-- Report execution results, failures, and timeouts.
-- Do not execute tests during ordinary project inspection.
+**[⭐ Explore ProjectPilot](https://github.com/divyapranjolkar/ProjectPilot)**
 
-**Important:** Approved test execution is not sandboxed. Tests can access files, networks, and resources available to the current operating-system account.
+</div>
 
-### 7. Diagnostics
-- Identify project configuration and development issues.
-- Report errors, warnings, and informational findings.
-- Provide recommendations based on detected conditions.
+---
 
-### 8. Project Reports
-- Generate structured project reports.
-- Export reports in JSON and Markdown formats.
+## 🌌 About ProjectPilot
 
-## Installation
+Managing a Python project involves more than writing code. You need to understand its structure, dependencies, runtime environment, application entry points, testing framework, and configuration.
 
-Clone the repository:
+ProjectPilot brings these inspection workflows together in one command-line toolkit.
+
+It helps developers understand what exists inside a Python project, identify potential issues, prepare execution commands, and generate structured reports.
+
+<table>
+<tr>
+<td align="center" width="25%">
+<h2>🔍</h2>
+<b>INSPECT</b>
+<br><sub>Explore project structure</sub>
+</td>
+<td align="center" width="25%">
+<h2>⚙️</h2>
+<b>ANALYZE</b>
+<br><sub>Understand environments</sub>
+</td>
+<td align="center" width="25%">
+<h2>🩺</h2>
+<b>DIAGNOSE</b>
+<br><sub>Identify potential issues</sub>
+</td>
+<td align="center" width="25%">
+<h2>📊</h2>
+<b>REPORT</b>
+<br><sub>Generate project reports</sub>
+</td>
+</tr>
+</table>
+
+## ⚡ Features
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### 🔍 Project Inspector
+
+Discover what's inside your Python project.
+
+- Python source file discovery
+- Dependency file identification
+- Virtual environment detection
+- Directory inspection
+- Exclusion of common generated directories
+
+</td>
+<td width="50%" valign="top">
+
+### ⚙️ Environment Inspector
+
+Understand your Python environment.
+
+- Python runtime detection
+- Virtual environment discovery
+- Python executable location
+- Site-packages discovery
+- Active environment identification where possible
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 📦 Dependency Inspector
+
+Understand package requirements.
+
+- `requirements.txt` parsing
+- `pyproject.toml` parsing
+- PEP 508 environment marker evaluation
+- Installed package comparison
+- Missing dependency detection
+
+</td>
+<td width="50%" valign="top">
+
+### 🧩 Execution Discovery
+
+Discover possible application entry points.
+
+- Streamlit detection
+- Flask detection
+- FastAPI detection
+- Django detection
+- Suggested launch command generation
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🧪 Test Manager
+
+Understand your testing setup.
+
+- Test file discovery
+- `unittest` detection
+- `pytest` detection
+- Test command generation
+- Execution plan preparation
+
+</td>
+<td width="50%" valign="top">
+
+### 🛡️ Controlled Test Execution
+
+Keep execution under your control.
+
+- Explicit execution approval
+- Test result reporting
+- Failure reporting
+- Timeout reporting
+- No automatic test execution during ordinary inspection
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🩺 Diagnostics
+
+Identify potential project issues.
+
+- Configuration checks
+- Error and warning reporting
+- Informational findings
+- Context-based recommendations
+
+</td>
+<td width="50%" valign="top">
+
+### 📊 Report Generator
+
+Convert inspection results into reports.
+
+- Structured project reports
+- JSON export
+- Markdown export
+- Diagnostic summaries
+
+</td>
+</tr>
+</table>
+
+---
+
+## 🔄 Architecture — How It Works
+
+ProjectPilot follows an inspection-first workflow.
+
+```mermaid
+flowchart TD
+    A(["🚀 Python Project"]) --> B["🔍 Project Inspection"]
+    B --> C["⚙️ Environment Analysis"]
+    B --> D["📦 Dependency Analysis"]
+    B --> E["🧩 Entry Point Discovery"]
+    B --> F["🧪 Test Discovery"]
+
+    C --> G["🩺 Diagnostics"]
+    D --> G
+    E --> G
+    F --> G
+
+    G --> H["📊 Project Report"]
+
+    F --> I{"🛡️ Explicit Approval?"}
+    I -->|Approved| J["▶️ Test Execution"]
+    I -->|Not Approved| K["⏸️ Execution Not Started"]
+```
+
+---
+
+## 🏁 Installation
+
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/divyapranjolkar/ProjectPilot.git
 cd ProjectPilot
 ```
 
-Create a virtual environment:
+### 2. Create a virtual environment
 
 ```bash
 python -m venv .venv
 ```
 
-Activate it on Windows:
+### 3. Activate the environment
+
+**Windows PowerShell**
 
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
 
-Activate it on macOS/Linux:
+**macOS / Linux**
 
 ```bash
 source .venv/bin/activate
 ```
 
-Install ProjectPilot:
+### 4. Install ProjectPilot
 
 ```bash
 python -m pip install -e .
 ```
 
-## Usage
-
-ProjectPilot provides the following CLI commands.
-
-| Command | Purpose |
-|---|---|
-| `projectpilot inspect .` | Inspect project structure |
-| `projectpilot environment .` | Inspect Python environments |
-| `projectpilot dependencies .` | Inspect project dependencies |
-| `projectpilot discover .` | Discover application entry points |
-| `projectpilot launch-command .` | Generate a suggested launch command |
-| `projectpilot tests .` | Discover tests and testing frameworks |
-| `projectpilot run-tests .` | Prepare test execution |
-| `projectpilot diagnose .` | Run project diagnostics |
-| `projectpilot report .` | Generate a project report |
-
-### Example: Run diagnostics
+### 5. Verify installation
 
 ```bash
-projectpilot diagnose .
+projectpilot --help
 ```
 
-### Example: Discover tests
+---
+
+## 🎮 Usage — Your Command Center
+
+Run ProjectPilot commands from the directory of the Python project you want to inspect.
+
+| Command | Description |
+|:---|:---|
+| `projectpilot inspect .` | 🔍 Inspect project structure |
+| `projectpilot environment .` | ⚙️ Inspect Python environments |
+| `projectpilot dependencies .` | 📦 Inspect dependencies |
+| `projectpilot discover .` | 🧩 Discover application entry points |
+| `projectpilot launch-command .` | 🚀 Generate suggested launch commands |
+| `projectpilot tests .` | 🧪 Discover tests and frameworks |
+| `projectpilot run-tests .` | ▶️ Prepare test execution |
+| `projectpilot diagnose .` | 🩺 Run project diagnostics |
+| `projectpilot report .` | 📊 Generate project reports |
+
+### 💻 Command Examples
+
+**🔍 Inspect a project**
+
+```bash
+projectpilot inspect .
+```
+
+**📦 Check dependencies**
+
+```bash
+projectpilot dependencies .
+```
+
+**🧪 Discover tests**
 
 ```bash
 projectpilot tests .
 ```
 
-### Example: Execute tests with approval
+**🩺 Run diagnostics**
+
+```bash
+projectpilot diagnose .
+```
+
+**▶️ Execute tests with explicit approval**
 
 ```bash
 projectpilot run-tests . --approve
 ```
 
-Test execution requires explicit approval.
-
-### Example: Generate a JSON report
+**📊 Generate a JSON report**
 
 ```bash
 projectpilot report . --output reports/project_report.json --format json
 ```
 
-## Running the Test Suite
+---
 
-Clone the repository, activate its virtual environment, and run:
-
-```powershell
-$env:PYTHONPATH = "$PWD\src"
-python -m unittest discover -s tests -v
-```
-
-## Project Structure
+## 🏗️ Project Structure
 
 ```text
 ProjectPilot/
@@ -172,11 +340,75 @@ ProjectPilot/
 ├── examples/
 ├── pyproject.toml
 ├── README.md
-└── LICENSE
+├── LICENSE
+└── .gitignore
 ```
 
-## Design Principles
+---
 
-- **Inspection first:** Understand a project before taking action.
-- **Explicit approval:** Test execution requires user approval.
-- **No automatic application execution:** Discovering an entry point does not mean
+## 🧪 Run the Test Suite
+
+Verify the ProjectPilot test suite from the repository root.
+
+```powershell
+$env:PYTHONPATH = "$PWD\src"
+python -m unittest discover -s tests -v
+```
+
+---
+
+## 🔐 Safety First
+
+ProjectPilot is designed around controlled inspection and explicit execution.
+
+<table>
+<tr>
+<td>🔍 <b>Inspection First</b></td>
+<td>Understand the project before taking action.</td>
+</tr>
+<tr>
+<td>✋ <b>Explicit Approval</b></td>
+<td>Require approval before executing tests.</td>
+</tr>
+<tr>
+<td>🚫 <b>No Automatic App Execution</b></td>
+<td>Discovering an entry point does not automatically run it.</td>
+</tr>
+<tr>
+<td>📋 <b>Transparent Findings</b></td>
+<td>Report detected conditions and recommendations.</td>
+</tr>
+<tr>
+<td>⚠️ <b>Honest Diagnostics</b></td>
+<td>Do not claim every issue can be automatically fixed.</td>
+</tr>
+</table>
+
+> **Security note:** Approved test execution is not sandboxed. Tests can access files, networks, and resources available to the current operating-system account.
+
+---
+
+## 🗺️ Future Development
+
+Potential areas for future development:
+
+- 🔎 Expanded project and framework detection
+- 📦 Additional dependency-file support
+- 🩺 Improved diagnostic coverage
+- 📊 Enhanced reporting capabilities
+- 🧪 Expanded automated test coverage
+- 🖥️ Potential graphical interface
+
+<sub>These are development directions, not claims of currently implemented functionality.</sub>
+
+---
+
+## 🤝 Contributing
+
+Contributions, bug reports, and feature suggestions are welcome.
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Make your changes.
+4. Run the test suite.
+5.
