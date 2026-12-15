@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "projectpilot"
+version = "0.1.0"
+description = "A toolkit for inspecting and managing Python project workflows."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "ProjectPilot Contributors" }
+]
+keywords = [
+    "python",
+    "project-management",
+    "project-inspection",
+    "developer-tools",
+    "diagnostics",
+    "automation",
+    "testing"
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development",
+    "Topic :: Software Development :: Build Tools"
+]
+dependencies = [
+    "tomli>=2.0.1; python_version < '3.11'",
+    "packaging>=23.0"
+]
+
+[project.scripts]
+projectpilot = "projectpilot.cli:main"
+
+[project.urls]
+Repository = "https://github.com/divyapranjolkar/ProjectPilot"
+Issues = "https://github.com/divyapranjolkar/ProjectPilot/issues"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
