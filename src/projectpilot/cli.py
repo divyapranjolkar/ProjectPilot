@@ -1,3 +1,4 @@
+
 import argparse
 import pprint
 import sys
@@ -28,6 +29,8 @@ from projectpilot.inspector import (
     inspect_project,
     print_report,
 )
+
+from projectpilot.project_creator import create_project
 
 from projectpilot.report_generator import (
     generate_project_report,
@@ -173,11 +176,44 @@ def command_report(args):
     return 0
 
 
+def command_create(args):
+    """Create a new Python project."""
+    result = create_project(
+        args.project,
+        create_venv=not args.no_venv,
+    )
+
+    print("\nPROJECT CREATION RESULT")
+    print("=" * 60)
+    _print_object(result)
+
+    project_path = Path(args.project).resolve()
+
+    if not args.no_venv:
+        activation_script = (
+            project_path / ".venv" / "Scripts" / "Activate.ps1"
+        )
+
+        print("\nTo activate the new virtual environment in PowerShell:")
+        print(f'  & "{activation_script}"')
+
+    print("\nTo enter the new project directory:")
+    print(f'  cd "{project_path}"')
+
+    print("\nTo run the starter application:")
+    print("  python main.py")
+
+    print("\nTo run the starter tests:")
+    print("  python -m unittest discover -s tests -v")
+
+    return 0
+
+
 def build_parser():
     parser = argparse.ArgumentParser(
         prog="projectpilot",
         description=(
-            "Inspect, analyze, and manage Python project workflows."
+            "Inspect, analyze, create, and manage Python project workflows."
         ),
         epilog=(
             "ProjectPilot does not automatically install dependencies "
@@ -190,6 +226,23 @@ def build_parser():
         dest="command",
         required=True,
     )
+
+    # Create a new Python project
+    create_parser = subparsers.add_parser(
+        "create",
+        help="Create a new Python project.",
+    )
+    create_parser.add_argument(
+        "project",
+        type=Path,
+        help="Destination directory for the new project.",
+    )
+    create_parser.add_argument(
+        "--no-venv",
+        action="store_true",
+        help="Create the project without a virtual environment.",
+    )
+    create_parser.set_defaults(handler=command_create)
 
     # Inspect project
     inspect_parser = subparsers.add_parser(
